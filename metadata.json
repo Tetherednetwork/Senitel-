@@ -1,0 +1,5 @@
+{
+  "name": "Gemini Cyber Sentinel",
+  "description": "An advanced cybersecurity toolkit powered by Gemini for detecting digital threats. Analyze URLs for phishing, scrutinize emails for scams, and scan code for vulnerabilities with AI-driven precision.",
+  "requestFramePermissions": []
+}

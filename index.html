@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Cyber Sentinel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'sentinel-blue': '#0D1A2E',
+              'sentinel-blue-light': '#1A2F4B',
+              'sentinel-cyan': '#00F6FF',
+              'sentinel-green': '#00FF85',
+              'sentinel-red': '#FF4747',
+              'sentinel-yellow': '#FFD700',
+              'sentinel-gray': '#8A9CB3',
+            },
+            fontFamily: {
+              'mono': ['"Roboto Mono"', 'monospace'],
+              'sans': ['"Roboto Mono"', 'monospace'],
+            },
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'typing': 'typing 2s steps(25, end), blink-caret .75s step-end infinite',
+            },
+            keyframes: {
+              typing: {
+                from: { width: '0' },
+                to: { width: '100%' }
+              },
+              'blink-caret': {
+                'from, to': { 'border-color': 'transparent' },
+                '50%': { 'border-color': '#00F6FF' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0"
+  }
+}
+</script>
+</head>
+<body class="bg-sentinel-blue text-sentinel-gray">
+    <div class="absolute inset-0 z-[-10] bg-[radial-gradient(circle_at_2px_2px,_rgba(0,246,255,0.08)_1px,_transparent_0)] bg-[length:25px_25px]"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
