@@ -82,3 +82,9 @@ export interface HistoryItem {
     content: string; // The input that was analyzed
     result: ThreatAnalysisResult | CodeAnalysisResult | UrlAnalysisResult | PingResult;
 }
+
+// New type for chat messages
+export interface ChatMessage {
+    role: 'user' | 'model';
+    text: string;
+}

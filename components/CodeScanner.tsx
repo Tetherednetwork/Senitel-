@@ -76,7 +76,7 @@ export const CodeScanner: React.FC<{ onAnalysisComplete: (item: Omit<HistoryItem
 
             <div className="mt-8">
                 {isLoading && <Loader message="Scanning code..."/>}
-                {result && <AnalysisResult result={result} />}
+                {result && <AnalysisResult tool={Tool.Code} content={code} result={result} />}
             </div>
         </div>
     );

@@ -1,5 +1,6 @@
-import React from 'react';
-import { ThreatAnalysisResult, CodeAnalysisResult, RiskLevel, Vulnerability, UrlAnalysisResult, WhoisDetails, DnsRecord, EmailSecurity, SslDetails, PingResult } from '../types';
+import React, { useState } from 'react';
+import { ThreatAnalysisResult, CodeAnalysisResult, RiskLevel, Vulnerability, UrlAnalysisResult, PingResult, Tool } from '../types';
+import { ChatInterface } from './ChatInterface';
 
 const isUrlAnalysis = (result: any): result is UrlAnalysisResult => {
     return result && typeof result.riskLevel !== 'undefined' && typeof result.whois !== 'undefined';
@@ -267,7 +268,13 @@ const PingResultDisplay: React.FC<{ result: PingResult }> = ({ result }) => {
     );
 };
 
-export const AnalysisResult: React.FC<{ result: ThreatAnalysisResult | CodeAnalysisResult | UrlAnalysisResult | PingResult | null }> = ({ result }) => {
+export const AnalysisResult: React.FC<{
+    tool: Tool;
+    content: string;
+    result: ThreatAnalysisResult | CodeAnalysisResult | UrlAnalysisResult | PingResult | null;
+}> = ({ tool, content, result }) => {
+    const [isChatVisible, setIsChatVisible] = useState(false);
+
     if (!result) return null;
 
     return (
@@ -276,6 +283,22 @@ export const AnalysisResult: React.FC<{ result: ThreatAnalysisResult | CodeAnaly
             {isUrlAnalysis(result) && <UrlDashboardResult result={result} />}
             {isThreatAnalysis(result) && <ThreatResult result={result} />}
             {isCodeAnalysis(result) && <CodeResult result={result} />}
+
+            {!isChatVisible ? (
+                <div className="mt-6 text-center p-4">
+                    <button
+                        onClick={() => setIsChatVisible(true)}
+                        className="bg-sentinel-blue-light text-sentinel-cyan font-bold py-3 px-6 rounded-none hover:bg-sentinel-cyan/10 border border-dashed border-sentinel-cyan/50 transition duration-300 flex items-center gap-3 mx-auto"
+                    >
+                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.08-3.242A8.835 8.835 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM4.416 14.616A6.83 6.83 0 0010 15c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6c0 1.314.426 2.535 1.146 3.554l.758 1.065z" clipRule="evenodd" />
+                        </svg>
+                        Ask a Follow-up Question
+                    </button>
+                </div>
+            ) : (
+                <ChatInterface analysisContext={{ tool, content, result }} />
+            )}
         </div>
     );
 };

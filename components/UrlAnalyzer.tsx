@@ -87,7 +87,7 @@ export const UrlAnalyzer: React.FC<{ onAnalysisComplete: (item: Omit<HistoryItem
             
             <div className="mt-8">
                 {isLoading && <Loader message="Generating Intelligence Report..."/>}
-                {result && <AnalysisResult result={result} />}
+                {result && <AnalysisResult tool={Tool.URL} content={url} result={result} />}
             </div>
         </div>
     );

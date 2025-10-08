@@ -75,7 +75,7 @@ export const EmailAnalyzer: React.FC<{ onAnalysisComplete: (item: Omit<HistoryIt
 
             <div className="mt-8">
                 {isLoading && <Loader />}
-                {result && <AnalysisResult result={result} />}
+                {result && <AnalysisResult tool={Tool.Email} content={emailContent} result={result} />}
             </div>
         </div>
     );
